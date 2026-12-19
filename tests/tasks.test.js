@@ -34,3 +34,24 @@ test("損壞資料時回傳空清單", () => {
   const store = createTaskStore(memoryStorage({ [STORAGE_KEY]: "{bad" }));
   assert.deepEqual(store.list(), []);
 });
+
+test("新增任務後會出現在清單並寫入儲存", () => {
+  const storage = memoryStorage();
+  const store = createTaskStore(storage);
+  const result = store.add("  買牛奶  ");
+
+  assert.equal(result.ok, true);
+  assert.equal(result.task.title, "買牛奶");
+  assert.equal(result.task.done, false);
+  assert.deepEqual(store.list(), [result.task]);
+  assert.deepEqual(JSON.parse(storage.getItem(STORAGE_KEY)), [result.task]);
+});
+
+test("空白任務不會被新增", () => {
+  const store = createTaskStore(memoryStorage());
+  const result = store.add("   ");
+
+  assert.equal(result.ok, false);
+  assert.equal(result.error, "任務內容不能空白。");
+  assert.deepEqual(store.list(), []);
+});

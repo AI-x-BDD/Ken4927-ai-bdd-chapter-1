@@ -34,6 +34,44 @@ h1 {
   font-size: 1.8rem;
 }
 
+.add-form {
+  margin-bottom: 1.25rem;
+}
+
+.add-form label {
+  display: block;
+  margin-bottom: 0.4rem;
+}
+
+.add-form__row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.add-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  font: inherit;
+}
+
+.add-form button {
+  padding: 0.6rem 0.9rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: var(--accent);
+  color: white;
+  font: inherit;
+  cursor: pointer;
+}
+
+.form-error {
+  margin: 0.5rem 0 0;
+  color: #9b2c2c;
+}
+
 .empty-state {
   margin: 0;
   color: var(--muted);

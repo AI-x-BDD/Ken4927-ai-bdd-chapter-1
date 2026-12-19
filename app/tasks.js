@@ -28,9 +28,31 @@ export function createTaskStore(storage) {
     }
   }
 
+  function writeTasks(tasks) {
+    storage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+  }
+
+  function createId() {
+    if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
+      return crypto.randomUUID();
+    }
+    return `task-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+  }
+
   return {
     list() {
       return readTasks();
+    },
+    add(title) {
+      const trimmed = String(title ?? "").trim();
+      if (!trimmed) {
+        return { ok: false, error: "任務內容不能空白。" };
+      }
+
+      const tasks = readTasks();
+      const task = { id: createId(), title: trimmed, done: false };
+      writeTasks([...tasks, task]);
+      return { ok: true, task };
     },
   };
 }
