@@ -1,5 +1,5 @@
 export const DEFAULT_LOCALE = "zh-Hant";
-export const SUPPORTED_LOCALES = ["zh-Hant", "en"];
+export const SUPPORTED_LOCALES = ["zh-Hant", "en", "ja"];
 
 export const messages = {
   "zh-Hant": {
@@ -31,6 +31,21 @@ export const messages = {
     removeTaskAria: 'Delete "{title}"',
     languageLabel: "Language",
     localeName: "English",
+  },
+  ja: {
+    appTitle: "タスク管理",
+    newTaskLabel: "新しいタスク",
+    newTaskPlaceholder: "例：今日やることを整理する",
+    addTask: "追加",
+    emptyTitleError: "タスク内容を空にできません。",
+    emptyState: "タスクはまだありません。",
+    taskListLabel: "タスク一覧",
+    markDone: "「{title}」を完了にする",
+    markUndone: "「{title}」を未完了にする",
+    removeTask: "削除",
+    removeTaskAria: "「{title}」を削除",
+    languageLabel: "言語",
+    localeName: "日本語",
   },
 };
 

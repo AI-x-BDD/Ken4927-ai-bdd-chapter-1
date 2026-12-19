@@ -94,10 +94,42 @@ test("英文無障礙標籤可以填入任務名稱", () => {
   assert.equal(t("en", "removeTaskAria", { title: "Write brief" }), 'Delete "Write brief"');
 });
 
-test("支援的語系是繁體中文與英文", () => {
-  assert.deepEqual(SUPPORTED_LOCALES, ["zh-Hant", "en"]);
+test("支援的語系是繁體中文、英文與日文", () => {
+  assert.deepEqual(SUPPORTED_LOCALES, ["zh-Hant", "en", "ja"]);
   assert.equal(t("zh-Hant", "languageLabel"), "語言");
   assert.equal(t("en", "languageLabel"), "Language");
+  assert.equal(t("ja", "languageLabel"), "言語");
   assert.equal(t("zh-Hant", "localeName"), "繁體中文");
   assert.equal(t("en", "localeName"), "English");
+  assert.equal(t("ja", "localeName"), "日本語");
+});
+
+test("日文詞庫與繁中詞庫有相同的鍵", () => {
+  assert.deepEqual(listMessageKeys("ja").sort(), listMessageKeys("zh-Hant").sort());
+});
+
+test("日文詞庫含有任務管理介面需要的字串", () => {
+  for (const key of listMessageKeys("zh-Hant")) {
+    assert.equal(typeof t("ja", key), "string");
+    assert.notEqual(t("ja", key), key);
+    assert.notEqual(t("ja", key), t("zh-Hant", key));
+  }
+});
+
+test("日文字串可供介面使用", () => {
+  assert.equal(t("ja", "appTitle"), "タスク管理");
+  assert.equal(t("ja", "newTaskLabel"), "新しいタスク");
+  assert.equal(t("ja", "addTask"), "追加");
+  assert.equal(t("ja", "emptyTitleError"), "タスク内容を空にできません。");
+  assert.equal(t("ja", "emptyState"), "タスクはまだありません。");
+  assert.equal(t("ja", "removeTask"), "削除");
+});
+
+test("日文無障礙標籤可以填入任務名稱", () => {
+  assert.equal(t("ja", "markDone", { title: "briefを書く" }), "「briefを書く」を完了にする");
+  assert.equal(
+    t("ja", "markUndone", { title: "briefを書く" }),
+    "「briefを書く」を未完了にする",
+  );
+  assert.equal(t("ja", "removeTaskAria", { title: "briefを書く" }), "「briefを書く」を削除");
 });
