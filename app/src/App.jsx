@@ -20,6 +20,11 @@ export function App() {
     setTasks(store.list());
   }
 
+  function handleToggle(id) {
+    store.toggle(id);
+    setTasks(store.list());
+  }
+
   return (
     <main className="page">
       <h1>任務管理</h1>
@@ -50,7 +55,7 @@ export function App() {
               <input
                 type="checkbox"
                 checked={task.done}
-                readOnly
+                onChange={() => handleToggle(task.id)}
                 aria-label={`將「${task.title}」標為${task.done ? "未完成" : "完成"}`}
               />
               <span>{task.title}</span>
