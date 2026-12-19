@@ -71,18 +71,20 @@ export function App() {
             maxLength={120}
             autoComplete="off"
             placeholder={t(locale, "newTaskPlaceholder")}
-            className="min-w-0 flex-1 rounded-lg border border-stone-300 px-3 py-2 font-[inherit]"
+            className="min-w-0 flex-1 border-2 border-black px-3 py-2 font-[inherit]"
             value={title}
             onChange={(event) => setTitle(event.target.value)}
           />
           <button
             type="submit"
-            className="cursor-pointer rounded-lg border-0 bg-emerald-700 px-3.5 py-2 font-[inherit] text-white"
+            className="cursor-pointer border-2 border-black bg-black px-3.5 py-2 font-[inherit] text-white"
           >
             {t(locale, "addTask")}
           </button>
         </div>
-        {errorKey ? <p className="mt-2 mb-0 text-red-700">{t(locale, errorKey)}</p> : null}
+        {errorKey ? (
+          <p className="mt-2 mb-0 border-l-4 border-black pl-2 font-bold">{t(locale, errorKey)}</p>
+        ) : null}
       </form>
       {tasks.length === 0 ? (
         <p className="m-0 text-stone-500">{t(locale, "emptyState")}</p>
