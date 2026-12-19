@@ -59,9 +59,11 @@ export function App() {
           ))}
         </div>
       </div>
-      <form className="add-form" onSubmit={handleSubmit}>
-        <label htmlFor="task-title">{t(locale, "newTaskLabel")}</label>
-        <div className="add-form__row">
+      <form className="mb-5" onSubmit={handleSubmit}>
+        <label className="mb-1.5 block" htmlFor="task-title">
+          {t(locale, "newTaskLabel")}
+        </label>
+        <div className="flex gap-2">
           <input
             id="task-title"
             name="title"
@@ -69,12 +71,18 @@ export function App() {
             maxLength={120}
             autoComplete="off"
             placeholder={t(locale, "newTaskPlaceholder")}
+            className="min-w-0 flex-1 rounded-lg border border-stone-300 px-3 py-2 font-[inherit]"
             value={title}
             onChange={(event) => setTitle(event.target.value)}
           />
-          <button type="submit">{t(locale, "addTask")}</button>
+          <button
+            type="submit"
+            className="cursor-pointer rounded-lg border-0 bg-emerald-700 px-3.5 py-2 font-[inherit] text-white"
+          >
+            {t(locale, "addTask")}
+          </button>
         </div>
-        {errorKey ? <p className="form-error">{t(locale, errorKey)}</p> : null}
+        {errorKey ? <p className="mt-2 mb-0 text-red-700">{t(locale, errorKey)}</p> : null}
       </form>
       {tasks.length === 0 ? (
         <p className="empty-state">{t(locale, "emptyState")}</p>
