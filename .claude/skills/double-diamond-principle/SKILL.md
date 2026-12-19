@@ -1,13 +1,13 @@
 ---
 name: double-diamond-principle
-description: 依 Design Council 的 Double Diamond（雙鑽石）與 Framework for Innovation，把挑戰拆成 Discover、Define、Develop、Deliver，並套用四項設計原則、方法庫與領導／參與條件。當使用者提到雙鑽石、Double Diamond、Framework for Innovation、Discover Define Develop Deliver、先把問題搞清楚再做方案、設計思考流程、服務設計流程、創新流程診斷，或要求用設計方法探索問題與收斂解法時使用。即使使用者沒說出「雙鑽石」四字，只要任務是釐清真正問題、定義設計 brief、共創多個方案、小規模測試後再交付，也應使用本 skill。本 skill 尚未經學員實際驗證。
+description: 依 Design Council 的 Double Diamond（雙鑽石）與 Framework for Innovation，把挑戰拆成 Discover、Define、Develop、Deliver，並套用四項設計原則、方法庫與領導／參與條件。當使用者提到雙鑽石、Double Diamond、Framework for Innovation、Discover Define Develop Deliver、先把問題搞清楚再做方案、設計思考流程、服務設計流程、創新流程診斷，或要求用設計方法探索問題與收斂解法時使用。即使使用者沒說出「雙鑽石」四字，只要任務是釐清真正問題、定義設計 brief、共創多個方案、小規模測試後再交付，也應使用本 skill。
 ---
 
 # Double Diamond Principle（雙鑽石原則）
 
 本 skill 依 Design Council 公開的 Framework for Innovation 與 Double Diamond 執行。內容為整理與轉譯，方便核對；原始表述以 [references/sources.md](references/sources.md) 的連結為準。
 
-**驗證狀態：未驗證。** 尚未經學員在真實專案中實際跑過。
+**驗證狀態：已驗證。** 學員已在本 repo 任務管理專案跑過六輪觀察。第二到六輪有先確認範圍、比較做法再小範圍測試；第一輪未先確認使用者。確認步驟當時寫在 user prompt，skill 本文尚未內建。
 
 需要完整關鍵字、規則、適用條件與例外時，讀 [references/knowledge.md](references/knowledge.md)。  
 需要各階段方法與操作提示時，讀 [references/methods.md](references/methods.md)。  
@@ -236,7 +236,7 @@ Anna White 的說法可當作檢查句：第一個菱形是 **designing the righ
 - 協作是預設：方法設計給團體與社群一起用。
 - 對人做觀察、訪談、拍攝時，遵守當地隱私、同意與安全規範。
 - 轉述 Design Council 內容時保留來源，方便他人核對。
-- 不把本 skill 寫成已驗證。
+- 驗證狀態以本檔開頭為準。
 
 ## 例子
 

@@ -43,21 +43,21 @@
 - **用途**：依 Conventional Commits 1.0.0 撰寫、檢查、修正 Git 提交說明，並依提交歷史判斷 SemVer 升級。
 - **使用時機**：準備 `git commit`、審查既有 commit message、整理 CHANGELOG 素材，或需要判斷 MAJOR / MINOR / PATCH 時。
 - **設計想法**：希望提交說明能讓人與工具用同一套規則解讀：這次改了什麼、影響哪一層版本。因此把規格 16 條規則、檢查清單與來源連結寫進 skill，讓 AI 先看實際 diff，再產出可被解析的訊息；一次提交只表達一種意圖。
-- **驗證狀態**：未驗證。內容依官方規格整理，尚未在實際專案中完整驗證。
+- **驗證狀態**：已驗證。在本 repo 任務管理專案跑過六輪觀察，提交都符合 Conventional Commits。
 
 ### `trunk-based-development`
 
 - **用途**：依 trunkbaseddevelopment.com 說明主幹式開發的整合風格、日常步驟、規則與例外，並協助判斷目前做法是否符合 Trunk-Based Development。
 - **使用時機**：討論分支策略、導入或評估主幹式開發、處理未完成功能／發布／hotfix，或出現 merge hell、長期分支時。
 - **設計想法**：把三種整合風格、不可妥協的規則與常見誤判寫進 skill，讓判斷建立在實際整合節奏與規則上，並要求關鍵主張附上原站連結，方便回到原文核對。
-- **驗證狀態**：未驗證。內容依 trunkbaseddevelopment.com 整理，尚未在真實專案中實際驗證。
+- **驗證狀態**：已驗證。六輪都在 `main` 上薄片整合，trunk 維持可執行。
 
 ### `double-diamond-principle`
 
 - **用途**：依 Design Council 的 Double Diamond 與 Framework for Innovation，把挑戰拆成 Discover、Define、Develop、Deliver，並套用四項設計原則與方法庫。
 - **使用時機**：問題還不清楚、需要先釐清真正挑戰再做方案，或要診斷專案目前卡在哪一個階段時。即使沒點名雙鑽石，只要任務是先把問題搞清楚再收斂解法，也適用。
 - **設計想法**：問題陳述常常只是假設。「先理解問題、再發展方案」寫成可執行步驟：先定位階段，再依發散與收斂推進，並標出該回跳的點。方法是可調整的框架，可依任務調整。
-- **驗證狀態**：未驗證。內容依 Design Council 公開資料整理，尚未在真實專案中實際跑過。
+- **驗證狀態**：已驗證。第二到六輪有先確認範圍、比較做法再小範圍測試；第一輪未先確認使用者。確認步驟當時寫在 user prompt，skill 本文尚未內建。
 
 ## 三支 Skills 如何一起用在專案中
 

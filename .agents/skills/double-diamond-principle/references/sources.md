@@ -78,4 +78,4 @@ Design Council 標示：The Double Diamond、Framework for Innovation 相關作�
 - 中文是為了執行與閱讀而寫的轉譯，不是 Design Council 官方譯本。
 - 階段名稱、框架名稱、方法原文名稱保留英文，方便對回原文。
 - 若本 skill 與原文不一致，以原文為準。
-- 本 skill 尚未經學員實際驗證。
+- 本 skill 已在本 repo 任務管理專案跑過六輪觀察。

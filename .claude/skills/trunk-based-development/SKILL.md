@@ -5,7 +5,7 @@ description: 依 trunkbaseddevelopment.com 指導 Trunk-Based Development（主�
 
 # Trunk-Based Development（主幹式開發）
 
-**驗證狀態：未驗證。** 本 skill 依 [trunkbaseddevelopment.com](https://trunkbaseddevelopment.com/) 及其站內相關頁面整理，尚未由學員在真實專案中實際驗證。
+**驗證狀態：已驗證。** 本 skill 依 [trunkbaseddevelopment.com](https://trunkbaseddevelopment.com/) 及其站內相關頁面整理。學員已在本 repo 任務管理專案跑過六輪觀察：都在 `main` 上薄片整合，trunk 維持可執行。
 
 技術術語維持原文（trunk、main、Pull Request、feature flags、Branch by Abstraction、CI、CD 等）。需要核對原文時，打開對應的 `references/` 檔，並附上該頁 URL。
 

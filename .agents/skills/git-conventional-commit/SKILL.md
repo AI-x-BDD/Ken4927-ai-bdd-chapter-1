@@ -5,7 +5,7 @@ description: 依 Conventional Commits 1.0.0 撰寫、檢查、修正 Git 提交�
 
 # 慣例式提交（Conventional Commits）
 
-**驗證狀態：未驗證。** 本 skill 依官方規格整理，尚未由學員在實際專案中完整驗證。
+**驗證狀態：已驗證。** 本 skill 依官方規格整理。學員已在本 repo 任務管理專案跑過六輪觀察，提交都符合 Conventional Commits。
 
 本 skill 讓你依 [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/) 產出人與機器都能讀的提交說明。規格與 SemVer 對齊：用提交說明描述功能、修正與重大變更。
 

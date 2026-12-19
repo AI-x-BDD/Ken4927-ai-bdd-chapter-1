@@ -1,6 +1,6 @@
 # Double Diamond 知識整理
 
-供執行 skill 時查閱。原文連結見 [sources.md](sources.md)。本整理尚未經學員實際驗證。
+供執行 skill 時查閱。原文連結見 [sources.md](sources.md)。本 skill 已在本 repo 任務管理專案跑過六輪觀察。
 
 ## 關鍵字
 
