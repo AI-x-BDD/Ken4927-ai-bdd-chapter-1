@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { DEFAULT_LOCALE, t } from "../i18n.js";
 import { createTaskStore } from "../tasks.js";
 
 export function App() {
@@ -6,12 +7,13 @@ export function App() {
   const [tasks, setTasks] = useState(() => store.list());
   const [title, setTitle] = useState("");
   const [error, setError] = useState("");
+  const locale = DEFAULT_LOCALE;
 
   function handleSubmit(event) {
     event.preventDefault();
     const result = store.add(title);
     if (!result.ok) {
-      setError(result.error);
+      setError(t(locale, "emptyTitleError"));
       return;
     }
 
@@ -32,9 +34,9 @@ export function App() {
 
   return (
     <main className="page">
-      <h1>任務管理</h1>
+      <h1>{t(locale, "appTitle")}</h1>
       <form className="add-form" onSubmit={handleSubmit}>
-        <label htmlFor="task-title">新任務</label>
+        <label htmlFor="task-title">{t(locale, "newTaskLabel")}</label>
         <div className="add-form__row">
           <input
             id="task-title"
@@ -42,18 +44,18 @@ export function App() {
             type="text"
             maxLength={120}
             autoComplete="off"
-            placeholder="例如：整理今天要做的事"
+            placeholder={t(locale, "newTaskPlaceholder")}
             value={title}
             onChange={(event) => setTitle(event.target.value)}
           />
-          <button type="submit">新增</button>
+          <button type="submit">{t(locale, "addTask")}</button>
         </div>
         {error ? <p className="form-error">{error}</p> : null}
       </form>
       {tasks.length === 0 ? (
-        <p className="empty-state">目前沒有任務。</p>
+        <p className="empty-state">{t(locale, "emptyState")}</p>
       ) : null}
-      <ul className="task-list" aria-label="任務列表">
+      <ul className="task-list" aria-label={t(locale, "taskListLabel")}>
         {tasks.map((task) => (
           <li key={task.id} className={task.done ? "task task--done" : "task"}>
             <label className="task__label">
@@ -61,7 +63,9 @@ export function App() {
                 type="checkbox"
                 checked={task.done}
                 onChange={() => handleToggle(task.id)}
-                aria-label={`將「${task.title}」標為${task.done ? "未完成" : "完成"}`}
+                aria-label={t(locale, task.done ? "markUndone" : "markDone", {
+                  title: task.title,
+                })}
               />
               <span>{task.title}</span>
             </label>
@@ -69,9 +73,9 @@ export function App() {
               type="button"
               className="task__remove"
               onClick={() => handleRemove(task.id)}
-              aria-label={`刪除「${task.title}」`}
+              aria-label={t(locale, "removeTaskAria", { title: task.title })}
             >
-              刪除
+              {t(locale, "removeTask")}
             </button>
           </li>
         ))}

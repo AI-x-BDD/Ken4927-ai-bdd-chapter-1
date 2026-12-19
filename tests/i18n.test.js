@@ -1,0 +1,62 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {
+  DEFAULT_LOCALE,
+  listMessageKeys,
+  messages,
+  t,
+} from "../app/i18n.js";
+
+test("預設語系是繁體中文", () => {
+  assert.equal(DEFAULT_LOCALE, "zh-Hant");
+  assert.ok(messages[DEFAULT_LOCALE]);
+});
+
+test("繁中詞庫含有任務管理介面需要的字串", () => {
+  const keys = listMessageKeys("zh-Hant");
+  for (const key of [
+    "appTitle",
+    "newTaskLabel",
+    "newTaskPlaceholder",
+    "addTask",
+    "emptyTitleError",
+    "emptyState",
+    "taskListLabel",
+    "markDone",
+    "markUndone",
+    "removeTask",
+    "removeTaskAria",
+  ]) {
+    assert.ok(keys.includes(key), `缺少 ${key}`);
+    assert.equal(typeof t("zh-Hant", key), "string");
+    assert.notEqual(t("zh-Hant", key), key);
+  }
+});
+
+test("繁中字串與目前畫面一致", () => {
+  assert.equal(t("zh-Hant", "appTitle"), "任務管理");
+  assert.equal(t("zh-Hant", "newTaskLabel"), "新任務");
+  assert.equal(t("zh-Hant", "addTask"), "新增");
+  assert.equal(t("zh-Hant", "emptyTitleError"), "任務內容不能空白。");
+  assert.equal(t("zh-Hant", "emptyState"), "目前沒有任務。");
+  assert.equal(t("zh-Hant", "removeTask"), "刪除");
+});
+
+test("可以用任務名稱填入無障礙標籤", () => {
+  assert.equal(
+    t("zh-Hant", "markDone", { title: "寫 brief" }),
+    "將「寫 brief」標為完成",
+  );
+  assert.equal(
+    t("zh-Hant", "markUndone", { title: "寫 brief" }),
+    "將「寫 brief」標為未完成",
+  );
+  assert.equal(
+    t("zh-Hant", "removeTaskAria", { title: "寫 brief" }),
+    "刪除「寫 brief」",
+  );
+});
+
+test("未知語系會退回繁體中文", () => {
+  assert.equal(t("fr", "appTitle"), "任務管理");
+});

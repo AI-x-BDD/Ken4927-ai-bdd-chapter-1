@@ -1,0 +1,33 @@
+export const DEFAULT_LOCALE = "zh-Hant";
+
+export const messages = {
+  "zh-Hant": {
+    appTitle: "任務管理",
+    newTaskLabel: "新任務",
+    newTaskPlaceholder: "例如：整理今天要做的事",
+    addTask: "新增",
+    emptyTitleError: "任務內容不能空白。",
+    emptyState: "目前沒有任務。",
+    taskListLabel: "任務列表",
+    markDone: "將「{title}」標為完成",
+    markUndone: "將「{title}」標為未完成",
+    removeTask: "刪除",
+    removeTaskAria: "刪除「{title}」",
+  },
+};
+
+export function t(locale, key, vars = {}) {
+  const table = messages[locale] ?? messages[DEFAULT_LOCALE];
+  const template = table[key] ?? messages[DEFAULT_LOCALE][key];
+  if (template == null) {
+    return key;
+  }
+
+  return String(template).replace(/\{(\w+)\}/g, (_, name) =>
+    vars[name] == null ? `{${name}}` : String(vars[name]),
+  );
+}
+
+export function listMessageKeys(locale = DEFAULT_LOCALE) {
+  return Object.keys(messages[locale] ?? {});
+}
