@@ -16,69 +16,6 @@
   box-sizing: border-box;
 }
 
-body {
-  margin: 0;
-  min-height: 100vh;
-  font-family: "Iowan Old Style", "Palatino Linotype", "Songti TC", serif;
-  background: var(--bg);
-  color: var(--ink);
-}
-
-.page {
-  width: min(40rem, calc(100% - 2rem));
-  margin: 3rem auto;
-  padding: 1.5rem;
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 1rem;
-}
-
-.page__header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 1rem;
-}
-
-h1 {
-  margin: 0;
-  font-size: 1.8rem;
-}
-
-@media (max-width: 28rem) {
-  .page__header {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .locale-switch {
-    justify-content: flex-start;
-  }
-}
-
-.locale-switch {
-  display: flex;
-  gap: 0.35rem;
-  flex-shrink: 0;
-}
-
-.locale-switch__button {
-  padding: 0.35rem 0.6rem;
-  border: 1px solid var(--line);
-  border-radius: 0.45rem;
-  background: transparent;
-  color: var(--ink);
-  font: inherit;
-  cursor: pointer;
-}
-
-.locale-switch__button.is-active {
-  border-color: var(--accent);
-  background: var(--accent);
-  color: white;
-}
-
 .add-form {
   margin-bottom: 1.25rem;
 }

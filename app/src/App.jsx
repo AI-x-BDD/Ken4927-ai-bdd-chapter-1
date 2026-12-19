@@ -38,15 +38,19 @@ export function App() {
   }
 
   return (
-    <main className="page">
-      <div className="page__header">
-        <h1>{t(locale, "appTitle")}</h1>
-        <div className="locale-switch" role="group" aria-label={t(locale, "languageLabel")}>
+    <main className="mx-auto mt-12 w-[min(40rem,calc(100%-2rem))] rounded-2xl border border-stone-200 bg-white p-6 shadow-sm">
+      <div className="mb-4 flex flex-col items-stretch justify-between gap-4 min-[28rem]:flex-row min-[28rem]:items-start">
+        <h1 className="m-0 text-3xl font-semibold">{t(locale, "appTitle")}</h1>
+        <div className="flex shrink-0 gap-1.5" role="group" aria-label={t(locale, "languageLabel")}>
           {SUPPORTED_LOCALES.map((code) => (
             <button
               key={code}
               type="button"
-              className={code === locale ? "locale-switch__button is-active" : "locale-switch__button"}
+              className={
+                code === locale
+                  ? "cursor-pointer rounded-md border border-emerald-700 bg-emerald-700 px-2.5 py-1.5 font-[inherit] text-white"
+                  : "cursor-pointer rounded-md border border-stone-300 bg-transparent px-2.5 py-1.5 font-[inherit] text-stone-800"
+              }
               aria-pressed={code === locale}
               onClick={() => setLocale(code)}
             >
