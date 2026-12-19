@@ -1,0 +1,23 @@
+{
+  "skill_name": "git-conventional-commit",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "我們登入頁有個 bug：密碼是空白時還是能送出。請依慣例式提交幫我寫這次的 commit message，先不要真的 commit。",
+      "expected_output": "產出以 fix 開頭、含冒號空格與描述的提交說明，並說明這對應 PATCH。",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "幫我檢查這則提交說明是否符合 Conventional Commits：Update stuff。若不符合，給我修正建議。這次其實是修正 parser 在字串含多個空白時的解析錯誤。",
+      "expected_output": "判定不符合規格，並建議類似 fix(parser): ... 的修正稿。",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "這次提交做了兩件事：新增公開 API 的批次匯入功能，同時把既有 /v1/users 的回傳欄位 userName 改成 username，舊客戶端會壞掉。commit 該怎麼寫？會影響哪個 SemVer？",
+      "expected_output": "指出應拆 commit 或至少標示重大變更，並說明重大變更對應 MAJOR。",
+      "files": []
+    }
+  ]
+}
