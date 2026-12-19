@@ -55,3 +55,25 @@ test("空白任務不會被新增", () => {
   assert.equal(result.error, "任務內容不能空白。");
   assert.deepEqual(store.list(), []);
 });
+
+test("可以把任務標成完成，也可以改回未完成", () => {
+  const store = createTaskStore(memoryStorage());
+  const created = store.add("寫測試").task;
+
+  const completed = store.toggle(created.id);
+  assert.equal(completed.ok, true);
+  assert.equal(completed.task.done, true);
+  assert.equal(store.list()[0].done, true);
+
+  const reopened = store.toggle(created.id);
+  assert.equal(reopened.ok, true);
+  assert.equal(reopened.task.done, false);
+  assert.equal(store.list()[0].done, false);
+});
+
+test("切換不存在的任務會失敗", () => {
+  const store = createTaskStore(memoryStorage());
+  const result = store.toggle("missing");
+  assert.equal(result.ok, false);
+  assert.equal(result.error, "找不到這個任務。");
+});

@@ -15,10 +15,34 @@ function render() {
   for (const task of tasks) {
     const item = document.createElement("li");
     item.className = task.done ? "task task--done" : "task";
-    item.textContent = task.title;
+
+    const label = document.createElement("label");
+    label.className = "task__label";
+
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.checked = task.done;
+    checkbox.dataset.taskId = task.id;
+    checkbox.setAttribute("aria-label", `將「${task.title}」標為${task.done ? "未完成" : "完成"}`);
+
+    const title = document.createElement("span");
+    title.textContent = task.title;
+
+    label.append(checkbox, title);
+    item.append(label);
     listElement.append(item);
   }
 }
+
+listElement.addEventListener("change", (event) => {
+  const checkbox = event.target;
+  if (!(checkbox instanceof HTMLInputElement) || checkbox.type !== "checkbox") {
+    return;
+  }
+
+  store.toggle(checkbox.dataset.taskId);
+  render();
+});
 
 formElement.addEventListener("submit", (event) => {
   event.preventDefault();

@@ -54,5 +54,18 @@ export function createTaskStore(storage) {
       writeTasks([...tasks, task]);
       return { ok: true, task };
     },
+    toggle(id) {
+      const tasks = readTasks();
+      const index = tasks.findIndex((task) => task.id === id);
+      if (index === -1) {
+        return { ok: false, error: "找不到這個任務。" };
+      }
+
+      const updated = { ...tasks[index], done: !tasks[index].done };
+      const next = tasks.slice();
+      next[index] = updated;
+      writeTasks(next);
+      return { ok: true, task: updated };
+    },
   };
 }
