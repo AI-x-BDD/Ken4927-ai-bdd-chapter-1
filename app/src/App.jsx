@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { DEFAULT_LOCALE, SUPPORTED_LOCALES, t } from "../i18n.js";
 import { createTaskStore } from "../tasks.js";
 
@@ -8,6 +8,11 @@ export function App() {
   const [title, setTitle] = useState("");
   const [errorKey, setErrorKey] = useState("");
   const [locale, setLocale] = useState(DEFAULT_LOCALE);
+
+  useEffect(() => {
+    document.documentElement.lang = locale;
+    document.title = t(locale, "appTitle");
+  }, [locale]);
 
   function handleSubmit(event) {
     event.preventDefault();
