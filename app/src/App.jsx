@@ -25,6 +25,11 @@ export function App() {
     setTasks(store.list());
   }
 
+  function handleRemove(id) {
+    store.remove(id);
+    setTasks(store.list());
+  }
+
   return (
     <main className="page">
       <h1>任務管理</h1>
@@ -60,6 +65,14 @@ export function App() {
               />
               <span>{task.title}</span>
             </label>
+            <button
+              type="button"
+              className="task__remove"
+              onClick={() => handleRemove(task.id)}
+              aria-label={`刪除「${task.title}」`}
+            >
+              刪除
+            </button>
           </li>
         ))}
       </ul>
