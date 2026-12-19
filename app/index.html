@@ -4,29 +4,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>任務管理</title>
-    <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <main class="page">
-      <h1>任務管理</h1>
-      <form id="add-form" class="add-form">
-        <label for="task-title">新任務</label>
-        <div class="add-form__row">
-          <input
-            id="task-title"
-            name="title"
-            type="text"
-            maxlength="120"
-            autocomplete="off"
-            placeholder="例如：整理今天要做的事"
-          />
-          <button type="submit">新增</button>
-        </div>
-        <p id="form-error" class="form-error" hidden></p>
-      </form>
-      <p id="empty-state" class="empty-state">目前沒有任務。</p>
-      <ul id="task-list" class="task-list" aria-label="任務列表"></ul>
-    </main>
-    <script type="module" src="./app.js"></script>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
