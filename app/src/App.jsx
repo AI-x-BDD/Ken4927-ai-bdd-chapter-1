@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
-import { DEFAULT_LOCALE, SUPPORTED_LOCALES, t } from "../i18n.js";
+import { DEFAULT_LOCALE, t } from "../i18n.js";
 import { createTaskStore } from "../tasks.js";
+import { LanguageMenu } from "./LanguageMenu.jsx";
 
 export function App() {
   const store = useMemo(() => createTaskStore(window.localStorage), []);
@@ -41,23 +42,7 @@ export function App() {
     <main className="mx-auto mt-12 w-[min(40rem,calc(100%-2rem))] border-2 border-black bg-white p-6">
       <div className="mb-4 flex flex-col items-stretch justify-between gap-4 min-[28rem]:flex-row min-[28rem]:items-start">
         <h1 className="m-0 text-3xl font-black tracking-tight">{t(locale, "appTitle")}</h1>
-        <div className="flex shrink-0 gap-1.5" role="group" aria-label={t(locale, "languageLabel")}>
-          {SUPPORTED_LOCALES.map((code) => (
-            <button
-              key={code}
-              type="button"
-              className={
-                code === locale
-                  ? "cursor-pointer border-2 border-black bg-black px-2.5 py-1.5 font-[inherit] text-white"
-                  : "cursor-pointer border-2 border-black bg-white px-2.5 py-1.5 font-[inherit] text-black"
-              }
-              aria-pressed={code === locale}
-              onClick={() => setLocale(code)}
-            >
-              {t(code, "localeName")}
-            </button>
-          ))}
-        </div>
+        <LanguageMenu locale={locale} onLocaleChange={setLocale} />
       </div>
       <form className="mb-5" onSubmit={handleSubmit}>
         <label className="mb-1.5 block" htmlFor="task-title">
