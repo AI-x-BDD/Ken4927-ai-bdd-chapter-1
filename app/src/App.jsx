@@ -85,12 +85,15 @@ export function App() {
         {errorKey ? <p className="mt-2 mb-0 text-red-700">{t(locale, errorKey)}</p> : null}
       </form>
       {tasks.length === 0 ? (
-        <p className="empty-state">{t(locale, "emptyState")}</p>
+        <p className="m-0 text-stone-500">{t(locale, "emptyState")}</p>
       ) : null}
-      <ul className="task-list" aria-label={t(locale, "taskListLabel")}>
+      <ul className="m-0 list-none p-0" aria-label={t(locale, "taskListLabel")}>
         {tasks.map((task) => (
-          <li key={task.id} className={task.done ? "task task--done" : "task"}>
-            <label className="task__label">
+          <li
+            key={task.id}
+            className="flex items-center justify-between gap-3 border-t border-stone-200 py-3"
+          >
+            <label className="flex cursor-pointer items-center gap-2.5">
               <input
                 type="checkbox"
                 checked={task.done}
@@ -99,11 +102,13 @@ export function App() {
                   title: task.title,
                 })}
               />
-              <span>{task.title}</span>
+              <span className={task.done ? "text-stone-500 line-through" : undefined}>
+                {task.title}
+              </span>
             </label>
             <button
               type="button"
-              className="task__remove"
+              className="cursor-pointer rounded-md border border-stone-300 bg-transparent px-2.5 py-1.5 font-[inherit] text-stone-800"
               onClick={() => handleRemove(task.id)}
               aria-label={t(locale, "removeTaskAria", { title: task.title })}
             >
