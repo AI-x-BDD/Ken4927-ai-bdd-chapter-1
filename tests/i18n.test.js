@@ -60,3 +60,33 @@ test("可以用任務名稱填入無障礙標籤", () => {
 test("未知語系會退回繁體中文", () => {
   assert.equal(t("fr", "appTitle"), "任務管理");
 });
+
+test("英文詞庫與繁中詞庫有相同的鍵", () => {
+  assert.deepEqual(listMessageKeys("en").sort(), listMessageKeys("zh-Hant").sort());
+});
+
+test("英文詞庫含有任務管理介面需要的字串", () => {
+  for (const key of listMessageKeys("zh-Hant")) {
+    assert.equal(typeof t("en", key), "string");
+    assert.notEqual(t("en", key), key);
+    assert.notEqual(t("en", key), t("zh-Hant", key));
+  }
+});
+
+test("英文字串可供介面使用", () => {
+  assert.equal(t("en", "appTitle"), "Task Manager");
+  assert.equal(t("en", "newTaskLabel"), "New task");
+  assert.equal(t("en", "addTask"), "Add");
+  assert.equal(t("en", "emptyTitleError"), "Task cannot be empty.");
+  assert.equal(t("en", "emptyState"), "No tasks yet.");
+  assert.equal(t("en", "removeTask"), "Delete");
+});
+
+test("英文無障礙標籤可以填入任務名稱", () => {
+  assert.equal(t("en", "markDone", { title: "Write brief" }), 'Mark "Write brief" as done');
+  assert.equal(
+    t("en", "markUndone", { title: "Write brief" }),
+    'Mark "Write brief" as not done',
+  );
+  assert.equal(t("en", "removeTaskAria", { title: "Write brief" }), 'Delete "Write brief"');
+});

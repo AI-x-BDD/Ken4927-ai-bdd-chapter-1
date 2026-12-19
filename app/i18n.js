@@ -14,6 +14,19 @@ export const messages = {
     removeTask: "刪除",
     removeTaskAria: "刪除「{title}」",
   },
+  en: {
+    appTitle: "Task Manager",
+    newTaskLabel: "New task",
+    newTaskPlaceholder: "e.g. Plan today's work",
+    addTask: "Add",
+    emptyTitleError: "Task cannot be empty.",
+    emptyState: "No tasks yet.",
+    taskListLabel: "Task list",
+    markDone: 'Mark "{title}" as done',
+    markUndone: 'Mark "{title}" as not done',
+    removeTask: "Delete",
+    removeTaskAria: 'Delete "{title}"',
+  },
 };
 
 export function t(locale, key, vars = {}) {
