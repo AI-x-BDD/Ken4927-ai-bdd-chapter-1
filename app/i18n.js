@@ -1,4 +1,5 @@
 export const DEFAULT_LOCALE = "zh-Hant";
+export const SUPPORTED_LOCALES = ["zh-Hant", "en"];
 
 export const messages = {
   "zh-Hant": {
@@ -13,6 +14,8 @@ export const messages = {
     markUndone: "將「{title}」標為未完成",
     removeTask: "刪除",
     removeTaskAria: "刪除「{title}」",
+    languageLabel: "語言",
+    localeName: "繁體中文",
   },
   en: {
     appTitle: "Task Manager",
@@ -26,6 +29,8 @@ export const messages = {
     markUndone: 'Mark "{title}" as not done',
     removeTask: "Delete",
     removeTaskAria: 'Delete "{title}"',
+    languageLabel: "Language",
+    localeName: "English",
   },
 };
 

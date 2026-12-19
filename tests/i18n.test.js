@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   DEFAULT_LOCALE,
+  SUPPORTED_LOCALES,
   listMessageKeys,
   messages,
   t,
@@ -26,6 +27,8 @@ test("繁中詞庫含有任務管理介面需要的字串", () => {
     "markUndone",
     "removeTask",
     "removeTaskAria",
+    "languageLabel",
+    "localeName",
   ]) {
     assert.ok(keys.includes(key), `缺少 ${key}`);
     assert.equal(typeof t("zh-Hant", key), "string");
@@ -89,4 +92,12 @@ test("英文無障礙標籤可以填入任務名稱", () => {
     'Mark "Write brief" as not done',
   );
   assert.equal(t("en", "removeTaskAria", { title: "Write brief" }), 'Delete "Write brief"');
+});
+
+test("支援的語系是繁體中文與英文", () => {
+  assert.deepEqual(SUPPORTED_LOCALES, ["zh-Hant", "en"]);
+  assert.equal(t("zh-Hant", "languageLabel"), "語言");
+  assert.equal(t("en", "languageLabel"), "Language");
+  assert.equal(t("zh-Hant", "localeName"), "繁體中文");
+  assert.equal(t("en", "localeName"), "English");
 });

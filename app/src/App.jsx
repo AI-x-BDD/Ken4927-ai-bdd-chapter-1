@@ -1,23 +1,23 @@
 import { useMemo, useState } from "react";
-import { DEFAULT_LOCALE, t } from "../i18n.js";
+import { DEFAULT_LOCALE, SUPPORTED_LOCALES, t } from "../i18n.js";
 import { createTaskStore } from "../tasks.js";
 
 export function App() {
   const store = useMemo(() => createTaskStore(window.localStorage), []);
   const [tasks, setTasks] = useState(() => store.list());
   const [title, setTitle] = useState("");
-  const [error, setError] = useState("");
-  const locale = DEFAULT_LOCALE;
+  const [errorKey, setErrorKey] = useState("");
+  const [locale, setLocale] = useState(DEFAULT_LOCALE);
 
   function handleSubmit(event) {
     event.preventDefault();
     const result = store.add(title);
     if (!result.ok) {
-      setError(t(locale, "emptyTitleError"));
+      setErrorKey("emptyTitleError");
       return;
     }
 
-    setError("");
+    setErrorKey("");
     setTitle("");
     setTasks(store.list());
   }
@@ -34,7 +34,22 @@ export function App() {
 
   return (
     <main className="page">
-      <h1>{t(locale, "appTitle")}</h1>
+      <div className="page__header">
+        <h1>{t(locale, "appTitle")}</h1>
+        <div className="locale-switch" role="group" aria-label={t(locale, "languageLabel")}>
+          {SUPPORTED_LOCALES.map((code) => (
+            <button
+              key={code}
+              type="button"
+              className={code === locale ? "locale-switch__button is-active" : "locale-switch__button"}
+              aria-pressed={code === locale}
+              onClick={() => setLocale(code)}
+            >
+              {t(code, "localeName")}
+            </button>
+          ))}
+        </div>
+      </div>
       <form className="add-form" onSubmit={handleSubmit}>
         <label htmlFor="task-title">{t(locale, "newTaskLabel")}</label>
         <div className="add-form__row">
@@ -50,7 +65,7 @@ export function App() {
           />
           <button type="submit">{t(locale, "addTask")}</button>
         </div>
-        {error ? <p className="form-error">{error}</p> : null}
+        {errorKey ? <p className="form-error">{t(locale, errorKey)}</p> : null}
       </form>
       {tasks.length === 0 ? (
         <p className="empty-state">{t(locale, "emptyState")}</p>
