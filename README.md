@@ -1,12 +1,14 @@
-# <repo 名稱>
-
-> 用這份 README 當範例，改成你自己的版本。repo 名稱請當成自己的作品集來命名。各節都可以改寫或刪除，只有文末的官方區塊要保留。
+# Ken4927-ai-bdd-chapter-1
 
 ## 關於這個 repo
 
-我在這個 repo 整理了 <主題> 相關的 skills，用來解決 <開發過程中遇到的問題>。
+我在這個 repo 研究三個主題
 
-<!-- 範例：我在這個 repo 整理了從撰寫規格到 TDD 實作的 skills，做法來自水球軟體學院《AI x BDD》課程，讓 AI 產出的程式碼能逐條對應回規格。 -->
+- 慣例式提交 [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/)
+- 主幹式開發 [Trunk Based Development](https://trunkbaseddevelopment.com/)
+- 雙鑽石原則 [Design Council — Double Diamond](https://www.designcouncil.org.uk/resources/framework-for-innovation/)
+
+並用 [Anthropic](https://github.com/anthropics/skills) 官方提供了一個叫做 skill-creator 這個 Skill，來分別創建這三個 skills
 
 ## 結構說明
 
@@ -16,30 +18,38 @@
 | `.agents/skills/` | Codex／.agents 格式的 skills |
 | `VERSION` | template 版本 |
 
-> 以上路徑是《AI x BDD》課程平台抓取與展示 skills 的固定位置，請勿更名、搬移或刪除。
-
 ## 道館作業
 
-<!-- 若本 repo 不是道館作業，可刪除本節。 -->
-
-本 repo 用於繳交 <道館名稱>：
+本 repo 用於繳交 `立刻組合三支很有幫助的 Skills - git/TBD/雙菱形流程`：
 
 1. 我依《AI x BDD》課程平台道館頁列出的題目與完成條件，完成該館要求的 skills。
-2. 我錄製了一支 3 分鐘內的 demo 影片，呈現 skill 的實際執行過程。
+2. 我錄製了一支 1 分鐘內的 demo 影片，呈現 skill 的實際執行過程。
 3. 我在《AI x BDD》課程平台的道館頁貼上本 repo 連結與影片連結，完成繳交。
 
 ## Skills 與設計想法
 
 以下說明這個 repo 收錄的 skills，以及我設計時的考量。
 
-<!-- 以下為範例，請替換成你自己的 skill；每個 skill 一則，維持用途／使用時機／設計想法／驗證狀態四項。 -->
+### `git-conventional-commit`
 
-### `gherkin-rule-check`
+- **用途**：依 Conventional Commits 1.0.0 撰寫、檢查、修正 Git 提交說明，並依提交歷史判斷 SemVer 升級。
+- **使用時機**：準備 `git commit`、審查既有 commit message、整理 CHANGELOG 素材，或需要判斷 MAJOR / MINOR / PATCH 時。
+- **設計想法**：希望提交說明能讓人與工具用同一套規則解讀：這次改了什麼、影響哪一層版本。因此把規格 16 條規則、檢查清單與來源連結寫進 skill，讓 AI 先看實際 diff，再產出可被解析的訊息；一次提交只表達一種意圖。
+- **驗證狀態**：未驗證。內容依官方規格整理，尚未在實際專案中完整驗證。
 
-- **用途**：檢查 `.feature` 檔中每個 Scenario 是否只驗證一條規則，列出需要拆分的 Scenario。
-- **使用時機**：寫完規格、交給 AI 產生測試程式碼之前。
-- **設計想法**：一個 Scenario 混入多條規則時，AI 產生的測試容易漏掉其中一條。我先把規則拆開，後續的測試與實作就能逐條對應回規格。
-- **驗證狀態**：已在個人專案中實際使用。
+### `trunk-based-development`
+
+- **用途**：依 trunkbaseddevelopment.com 說明主幹式開發的整合風格、日常步驟、規則與例外，並協助判斷目前做法是否符合 Trunk-Based Development。
+- **使用時機**：討論分支策略、導入或評估主幹式開發、處理未完成功能／發布／hotfix，或出現 merge hell、長期分支時。
+- **設計想法**：把三種整合風格、不可妥協的規則與常見誤判寫進 skill，讓判斷建立在實際整合節奏與規則上，並要求關鍵主張附上原站連結，方便回到原文核對。
+- **驗證狀態**：未驗證。內容依 trunkbaseddevelopment.com 整理，尚未在真實專案中實際驗證。
+
+### `double-diamond-principle`
+
+- **用途**：依 Design Council 的 Double Diamond 與 Framework for Innovation，把挑戰拆成 Discover、Define、Develop、Deliver，並套用四項設計原則與方法庫。
+- **使用時機**：問題還不清楚、需要先釐清真正挑戰再做方案，或要診斷專案目前卡在哪一個階段時。即使沒點名雙鑽石，只要任務是先把問題搞清楚再收斂解法，也適用。
+- **設計想法**：問題陳述常常只是假設。「先理解問題、再發展方案」寫成可執行步驟：先定位階段，再依發散與收斂推進，並標出該回跳的點。方法是可調整的框架，可依任務調整。
+- **驗證狀態**：未驗證。內容依 Design Council 公開資料整理，尚未在真實專案中實際跑過。
 
 ## 交流
 
