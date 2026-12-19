@@ -112,7 +112,7 @@ feat(parser): add ability to parse arrays
 
 1. 組出第一行：`type` + 可選 `(scope)` + 可選 `!` + `: ` + `description`。
 2. `scope` 用描述程式區塊的名詞，例如 `parser`、`api`、`auth`。沒有清楚區塊就省略。
-3. `description` 寫這次程式變更的短摘要。建議用現在式、祈使語氣。提交說明的語言跟隨該 repo 既有歷史；沒有既有慣例時，同一專案保持一致即可。
+3. `description` 寫這次程式變更的短摘要。description 與 body 使用繁體中文；`type`、`scope`、footer token、`BREAKING CHANGE` 維持規格原文。若目標 repo 已有明確語言慣例，跟隨該 repo；沒有慣例時，同一專案保持一致。
 4. 需要交代動機、前後差異、遷移方式時，空一行後寫 body。body 可有多段。
 5. 需要 issue、reviewer、重大變更說明時，在 body 後再空一行寫 footer。
 6. 若有重大變更，必須用下列至少一種方式標示：
