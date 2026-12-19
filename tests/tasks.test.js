@@ -77,3 +77,26 @@ test("切換不存在的任務會失敗", () => {
   assert.equal(result.ok, false);
   assert.equal(result.error, "找不到這個任務。");
 });
+
+test("可以刪除任務，刪光後回到空清單", () => {
+  const store = createTaskStore(memoryStorage());
+  const first = store.add("留下這件").task;
+  const second = store.add("刪掉這件").task;
+
+  const removed = store.remove(second.id);
+  assert.equal(removed.ok, true);
+  assert.deepEqual(
+    store.list().map((task) => task.id),
+    [first.id],
+  );
+
+  store.remove(first.id);
+  assert.deepEqual(store.list(), []);
+});
+
+test("刪除不存在的任務會失敗", () => {
+  const store = createTaskStore(memoryStorage());
+  const result = store.remove("missing");
+  assert.equal(result.ok, false);
+  assert.equal(result.error, "找不到這個任務。");
+});

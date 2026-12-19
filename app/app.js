@@ -28,8 +28,15 @@ function render() {
     const title = document.createElement("span");
     title.textContent = task.title;
 
+    const removeButton = document.createElement("button");
+    removeButton.type = "button";
+    removeButton.className = "task__remove";
+    removeButton.dataset.taskId = task.id;
+    removeButton.textContent = "刪除";
+    removeButton.setAttribute("aria-label", `刪除「${task.title}」`);
+
     label.append(checkbox, title);
-    item.append(label);
+    item.append(label, removeButton);
     listElement.append(item);
   }
 }
@@ -41,6 +48,16 @@ listElement.addEventListener("change", (event) => {
   }
 
   store.toggle(checkbox.dataset.taskId);
+  render();
+});
+
+listElement.addEventListener("click", (event) => {
+  const button = event.target;
+  if (!(button instanceof HTMLButtonElement) || !button.classList.contains("task__remove")) {
+    return;
+  }
+
+  store.remove(button.dataset.taskId);
   render();
 });
 
