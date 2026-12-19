@@ -87,13 +87,13 @@ export function App() {
         ) : null}
       </form>
       {tasks.length === 0 ? (
-        <p className="m-0 text-stone-500">{t(locale, "emptyState")}</p>
+        <p className="m-0 font-medium">{t(locale, "emptyState")}</p>
       ) : null}
       <ul className="m-0 list-none p-0" aria-label={t(locale, "taskListLabel")}>
         {tasks.map((task) => (
           <li
             key={task.id}
-            className="flex items-center justify-between gap-3 border-t border-stone-200 py-3"
+            className="flex items-center justify-between gap-3 border-t-2 border-black py-3"
           >
             <label className="flex cursor-pointer items-center gap-2.5">
               <input
@@ -104,13 +104,13 @@ export function App() {
                   title: task.title,
                 })}
               />
-              <span className={task.done ? "text-stone-500 line-through" : undefined}>
+              <span className={task.done ? "line-through" : undefined}>
                 {task.title}
               </span>
             </label>
             <button
               type="button"
-              className="cursor-pointer rounded-md border border-stone-300 bg-transparent px-2.5 py-1.5 font-[inherit] text-stone-800"
+              className="cursor-pointer border-2 border-black bg-white px-2.5 py-1.5 font-[inherit] text-black"
               onClick={() => handleRemove(task.id)}
               aria-label={t(locale, "removeTaskAria", { title: task.title })}
             >
