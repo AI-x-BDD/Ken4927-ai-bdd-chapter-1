@@ -38,7 +38,7 @@ export function App() {
   }
 
   return (
-    <main className="mx-auto mt-12 w-[min(40rem,calc(100%-2rem))] rounded-2xl border border-stone-200 bg-white p-6 shadow-sm">
+    <main className="mx-auto mt-12 w-[min(40rem,calc(100%-2rem))] border-2 border-black bg-white p-6">
       <div className="mb-4 flex flex-col items-stretch justify-between gap-4 min-[28rem]:flex-row min-[28rem]:items-start">
         <h1 className="m-0 text-3xl font-semibold">{t(locale, "appTitle")}</h1>
         <div className="flex shrink-0 gap-1.5" role="group" aria-label={t(locale, "languageLabel")}>
