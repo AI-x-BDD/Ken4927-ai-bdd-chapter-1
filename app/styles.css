@@ -42,6 +42,17 @@ h1 {
   font-size: 1.8rem;
 }
 
+@media (max-width: 28rem) {
+  .page__header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .locale-switch {
+    justify-content: flex-start;
+  }
+}
+
 .locale-switch {
   display: flex;
   gap: 0.35rem;
