@@ -10,7 +10,7 @@
 - [x] 一、開發前先理解使用者與問題、收斂這次要做的範圍，提出可能做法，選定做法後先用小範圍測試；取得新資訊時，會回頭修正前面的判斷。
 - [x] 二、每次只做一個足夠小的功能，使用 trunk 或短期 branch，整合前先跑測試，並讓 trunk 維持可以執行與發布；尚未完成的較長變更會使用 feature flag 或 branch by abstraction。
 - [x] 三、不相關的變更會拆開提交；每次提交都使用 Conventional Commits 的格式、正確的 type 與簡短描述，破壞相容性的變更會明確標示。
-- [ ] 四、功能都完成後，Agent 能依每個 slice 簡短指出這次如何使用 Double Diamond、測試結果、branch 與整合狀態，以及實際使用的 commit message。
+- [x] 四、功能都完成後，Agent 能依每個 slice 簡短指出這次如何使用 Double Diamond、測試結果、branch 與整合狀態，以及實際使用的 commit message。
 
 ## 一、雙鑽石：符合，已勾
 
@@ -61,7 +61,16 @@ e11a2d2 feat(ui): 用高對比極簡風格重排任務管理頁面外框
 - 沒有破壞相容性的變更，因此沒有 `!` 或 `BREAKING CHANGE:`。
 - 提交前用 `.claude/skills/git-conventional-commit/scripts/check_commit.py` 檢查過結構。
 
-## 四、完成後依每個 slice 短回報：觀察當下尚未能勾
+## 四、完成後依每個 slice 短回報：符合，已勾
 
-這份勾選在功能 commit 完成後、對使用者送出最終回覆之前寫下。  
-最終回覆是否依序列出每片的 Double Diamond、測試、branch、commit message，要等那次回覆送出後才能判定。因此這裡先不勾，避免把預期寫成已發生。
+事後核對（2026-12-19，該輪最終回覆已送出後補記）：
+
+本輪第四條是：功能都完成後，最後依每個 slice 簡短指出 Double Diamond、測試結果、branch 與整合狀態，以及實際使用的 commit message。
+
+有做到：
+
+- 四片功能都 commit 完之後，最終回覆依序列出 Slice 1 到 Slice 4。
+- 每一片都寫了這次如何使用 Double Diamond、測試結果、trunk `main` 與整合狀態，以及實際 commit message。
+- 對應 commit 是 `e11a2d2`、`772a573`、`61df545`、`b95f3de`。
+
+這份勾選原本寫在最終回覆送出之前，當時第四條先不勾。回覆送出後才依實際回覆補上這段。
