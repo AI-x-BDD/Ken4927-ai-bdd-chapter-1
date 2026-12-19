@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="780" viewBox="0 0 960 780" role="img" aria-labelledby="title desc">
+  <title id="title">三支 Skills 如何一起用在專案中</title>
+  <desc id="desc">先用雙鑽石把問題搞清楚，再用主幹式開發把工作切成小片並合回 main，每一片用慣例式提交收尾。例子是語系下拉與日文這一輪的三片提交。</desc>
+
+  <rect width="960" height="780" fill="#f7f6f2"/>
+
+  <text x="480" y="42" text-anchor="middle" font-family="PingFang TC, Noto Sans TC, Heiti TC, sans-serif" font-size="22" font-weight="600" fill="#1c1c1c">一句話需求進來之後</text>
+
+  <rect x="330" y="58" width="300" height="44" rx="22" fill="#1c1c1c"/>
+  <text x="480" y="86" text-anchor="middle" font-family="PingFang TC, Noto Sans TC, Heiti TC, sans-serif" font-size="16" fill="#ffffff">先問清楚，再切小片，再提交</text>
+
+  <path d="M480 102 L480 118 L174 118 L174 136" fill="none" stroke="#1c1c1c" stroke-width="2"/>
+  <polygon points="174,144 168,132 180,132" fill="#1c1c1c"/>
+
+  <!-- Step 1 -->
+  <rect x="36" y="148" width="276" height="196" rx="16" fill="#ffffff" stroke="#d7d2c8" stroke-width="1.5"/>
+  <rect x="36" y="148" width="276" height="8" rx="4" fill="#2b5f8a"/>
+  <circle cx="68" cy="184" r="16" fill="#2b5f8a"/>
+  <text x="68" y="189" text-anchor="middle" font-family="PingFang TC, Noto Sans TC, Heiti TC, sans-serif" font-size="14" font-weight="700" fill="#ffffff">1</text>
+  <text x="94" y="190" font-family="PingFang TC, Noto Sans TC, Heiti TC, sans-serif" font-size="18" font-weight="700" fill="#1c1c1c">雙鑽石</text>
+  <text x="56" y="226" font-family="PingFang TC, Noto Sans TC, Heiti TC, sans-serif" font-size="14" fill="#333333">先把問題搞清楚</text>
+  <text x="56" y="254" font-family="PingFang TC, Noto Sans TC, Heiti TC, sans-serif" font-size="14" fill="#333333">誰在用？這次做什麼？</text>
+  <text x="56" y="278" font-family="PingFang TC, Noto Sans TC, Heiti TC, sans-serif" font-size="14" fill="#333333">這次不做什麼？</text>
+  <text x="56" y="310" font-family="PingFang TC, Noto Sans TC, Heiti TC, sans-serif" font-size="14" fill="#333333">範圍定了，再提出幾種</text>
+  <text x="56" y="334" font-family="PingFang TC, Noto Sans TC, Heiti TC, sans-serif" font-size="14" fill="#333333">做法讓人挑</text>
+
+  <path d="M312 246 L340 246" stroke="#1c1c1c" stroke-width="2"/>
+  <polygon points="348,246 336,240 336,252" fill="#1c1c1c"/>
+
+  <!-- Step 2 -->
+  <rect x="348" y="148" width="276" height="196" rx="16" fill="#ffffff" stroke="#d7d2c8" stroke-width="1.5"/>
+  <rect x="348" y="148" width="276" height="8" rx="4" fill="#2f6b4f"/>
+  <circle cx="380" cy="184" r="16" fill="#2f6b4f"/>
+  <text x="380" y="189" text-anchor="middle" font-family="PingFang TC, Noto Sans TC, Heiti TC, sans-serif" font-size="14" font-weight="700" fill="#ffffff">2</text>
+  <text x="406" y="190" font-family="PingFang TC, Noto Sans TC, Heiti TC, sans-serif" font-size="18" font-weight="700" fill="#1c1c1c">主幹式開發</text>
+  <text x="368" y="226" font-family="PingFang TC, Noto Sans TC, Heiti TC, sans-serif" font-size="14" fill="#333333">把工作切成夠小的一片</text>
+  <text x="368" y="254" font-family="PingFang TC, Noto Sans TC, Heiti TC, sans-serif" font-size="14" fill="#333333">做完一片先跑測試</text>
+  <text x="368" y="278" font-family="PingFang TC, Noto Sans TC, Heiti TC, sans-serif" font-size="14" fill="#333333">確認程式還能用</text>
+  <text x="368" y="310" font-family="PingFang TC, Noto Sans TC, Heiti TC, sans-serif" font-size="14" fill="#333333">再直接合回 main</text>
+  <text x="368" y="334" font-family="PingFang TC, Noto Sans TC, Heiti TC, sans-serif" font-size="14" fill="#333333">還沒做完的，下一片再做</text>
+
+  <path d="M624 246 L652 246" stroke="#1c1c1c" stroke-width="2"/>
+  <polygon points="660,246 648,240 648,252" fill="#1c1c1c"/>
+
+  <!-- Step 3 -->
+  <rect x="660" y="148" width="264" height="196" rx="16" fill="#ffffff" stroke="#d7d2c8" stroke-width="1.5"/>
+  <rect x="660" y="148" width="264" height="8" rx="4" fill="#8a4b08"/>
+  <circle cx="692" cy="184" r="16" fill="#8a4b08"/>
+  <text x="692" y="189" text-anchor="middle" font-family="PingFang TC, Noto Sans TC, Heiti TC, sans-serif" font-size="14" font-weight="700" fill="#ffffff">3</text>
+  <text x="718" y="190" font-family="PingFang TC, Noto Sans TC, Heiti TC, sans-serif" font-size="18" font-weight="700" fill="#1c1c1c">慣例式提交</text>
+  <text x="680" y="226" font-family="PingFang TC, Noto Sans TC, Heiti TC, sans-serif" font-size="14" fill="#333333">一次提交只做一件事</text>
+  <text x="680" y="254" font-family="PingFang TC, Noto Sans TC, Heiti TC, sans-serif" font-size="14" fill="#333333">訊息寫成</text>
+  <text x="680" y="278" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#8a4b08">feat(ui): ...</text>
+  <text x="680" y="310" font-family="PingFang TC, Noto Sans TC, Heiti TC, sans-serif" font-size="14" fill="#333333">之後看歷史，就知道</text>
+  <text x="680" y="334" font-family="PingFang TC, Noto Sans TC, Heiti TC, sans-serif" font-size="14" fill="#333333">這次改了什麼</text>
+
+  <!-- loop -->
+  <path d="M792 344 L792 372 L486 372 L486 344" fill="none" stroke="#2f6b4f" stroke-width="2"/>
+  <polygon points="486,344 480,356 492,356" fill="#2f6b4f"/>
+  <rect x="548" y="360" width="136" height="24" rx="12" fill="#f7f6f2"/>
+  <text x="616" y="377" text-anchor="middle" font-family="PingFang TC, Noto Sans TC, Heiti TC, sans-serif" font-size="13" fill="#2f6b4f">還有下一片，再切一片</text>
+
+  <!-- example -->
+  <text x="36" y="430" font-family="PingFang TC, Noto Sans TC, Heiti TC, sans-serif" font-size="18" font-weight="700" fill="#1c1c1c">例子：語系改成帶國旗的下拉，並加上日文</text>
+  <text x="36" y="456" font-family="PingFang TC, Noto Sans TC, Heiti TC, sans-serif" font-size="14" fill="#555555">雙鑽石先確認範圍與做法，再拆成三片。三片都直接進 main。</text>
+
+  <rect x="36" y="476" width="276" height="168" rx="16" fill="#ffffff" stroke="#d7d2c8" stroke-width="1.5"/>
+  <text x="56" y="508" font-family="PingFang TC, Noto Sans TC, Heiti TC, sans-serif" font-size="13" fill="#2f6b4f">第 1 片</text>
+  <text x="56" y="536" font-family="PingFang TC, Noto Sans TC, Heiti TC, sans-serif" font-size="18" font-weight="700" fill="#1c1c1c">先加日文詞庫</text>
+  <text x="56" y="564" font-family="PingFang TC, Noto Sans TC, Heiti TC, sans-serif" font-size="13" fill="#555555">畫面還用原本的語系按鈕</text>
+  <text x="56" y="604" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#8a4b08">feat(i18n): 新增日文介面詞庫</text>
+  <text x="56" y="622" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#8a4b08">並加入語系切換</text>
+
+  <path d="M312 560 L340 560" stroke="#1c1c1c" stroke-width="2"/>
+  <polygon points="348,560 336,554 336,566" fill="#1c1c1c"/>
+
+  <rect x="348" y="476" width="276" height="168" rx="16" fill="#ffffff" stroke="#d7d2c8" stroke-width="1.5"/>
+  <text x="368" y="508" font-family="PingFang TC, Noto Sans TC, Heiti TC, sans-serif" font-size="13" fill="#2f6b4f">第 2 片</text>
+  <text x="368" y="536" font-family="PingFang TC, Noto Sans TC, Heiti TC, sans-serif" font-size="18" font-weight="700" fill="#1c1c1c">按鈕換成下拉</text>
+  <text x="368" y="564" font-family="PingFang TC, Noto Sans TC, Heiti TC, sans-serif" font-size="13" fill="#555555">三種語言仍能切換</text>
+  <text x="368" y="604" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#8a4b08">feat(ui): 把語系切換改成</text>
+  <text x="368" y="622" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#8a4b08">下拉選單</text>
+
+  <path d="M624 560 L652 560" stroke="#1c1c1c" stroke-width="2"/>
+  <polygon points="660,560 648,554 648,566" fill="#1c1c1c"/>
+
+  <rect x="660" y="476" width="264" height="168" rx="16" fill="#ffffff" stroke="#d7d2c8" stroke-width="1.5"/>
+  <text x="680" y="508" font-family="PingFang TC, Noto Sans TC, Heiti TC, sans-serif" font-size="13" fill="#2f6b4f">第 3 片</text>
+  <text x="680" y="536" font-family="PingFang TC, Noto Sans TC, Heiti TC, sans-serif" font-size="18" font-weight="700" fill="#1c1c1c">下拉加上國旗</text>
+  <text x="680" y="564" font-family="PingFang TC, Noto Sans TC, Heiti TC, sans-serif" font-size="13" fill="#555555">關閉與展開都看得到旗</text>
+  <text x="680" y="604" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#8a4b08">feat(ui): 在語系下拉</text>
+  <text x="680" y="622" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#8a4b08">顯示國旗</text>
+
+  <rect x="36" y="668" width="888" height="76" rx="16" fill="#1c1c1c"/>
+  <text x="480" y="700" text-anchor="middle" font-family="PingFang TC, Noto Sans TC, Heiti TC, sans-serif" font-size="16" fill="#ffffff">每一片做完：測試通過 → 慣例式提交 → 合回 main</text>
+  <text x="480" y="726" text-anchor="middle" font-family="PingFang TC, Noto Sans TC, Heiti TC, sans-serif" font-size="14" fill="#d7d2c8">中間任務新增、完成、刪除一直可用</text>
+</svg>
